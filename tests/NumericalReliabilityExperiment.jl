@@ -116,12 +116,12 @@ function run_qsym_experiment(; r, k, trials, threshold=1e-4)
     n_success_direct = count(r -> r < threshold, clean_direct)
 
 
-    println("Success rate: $n_success / $(length(clean))")
+    println("Success rate: $n_success / $trials")
     @printf("Mean residual (all): %.5f\n", mean(clean))
     @printf("Mean residual (successes): %.5f\n", mean(filter(r -> r < threshold, clean)))
     @printf("Mean residual (failures): %.5f\n", mean(filter(r -> r >= threshold, clean)))
 
-    println("Success rate direct method: $n_success_direct / $(length(clean_direct))")
+    println("Success rate direct method: $n_success_direct / $trials")
     @printf("Mean residual (all): %.5f\n", mean(clean_direct))
     @printf("Mean residual (successes): %.5f\n", mean(filter(r -> r < threshold, clean_direct)))
     @printf("Mean residual (failures): %.5f\n", mean(filter(r -> r >= threshold, clean_direct)))
